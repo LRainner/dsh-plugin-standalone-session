@@ -7,7 +7,7 @@ DeepSeek Harness 的独立会话：**不隶属于任何工作区**，但完整�
 
 - 插件 ID：`standalone-session`
 - 中文名：`独立会话` / `Standalone Session`
-- 兼容 DSH：`>=0.2.1-rc.2 <0.3.0-0`
+- 兼容 DSH：`>=0.2.1-rc.2 <0.4.0-0`
 - License：MIT
 
 ## 功能
@@ -93,7 +93,7 @@ dsh plugin --profile web add /absolute/path/to/dsh-plugin-standalone-session-0.1
 
 ## 兼容与限制
 
-- 只在 DSH `>=0.2.1-rc.2 <0.3.0-0` 验证。
+- 只在 DSH `>=0.2.1-rc.2 <0.4.0-0` 验证。
 - 独立会话仍会出现在原生“未分组”区域；插件没有替换 WorkspaceBrowser。
 - 原生 hero 的 `选择工作区` chip 仍在；插件只在右侧显示 `独立会话 · 无工作区`。
 - 卸载后，空白独立会话的输入区会回到原生 inert 状态；有消息的会话不受影响。
