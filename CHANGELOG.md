@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/LRainner/dsh-plugin-standalone-session/compare/v0.3.0...v0.3.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* support DSH 0.3 ([a958cbe](https://github.com/LRainner/dsh-plugin-standalone-session/commit/a958cbe9ab65a9f5409e293999ec9c0eb9585122))
+
 ## [0.3.0](https://github.com/LRainner/dsh-plugin-standalone-session/compare/v0.2.7...v0.3.0) (2026-11-25)
 
 
