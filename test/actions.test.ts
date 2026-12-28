@@ -1,6 +1,11 @@
 import { describe, expect, it, vi } from 'vitest'
 import type { ClientContext, Translate } from '../src/client/dsh.js'
-import { archiveStandalones, openManagementPanel, startStandalone } from '../src/client/actions.js'
+import {
+  archiveStandalones,
+  openManagementPanel,
+  startStandalone,
+  waitForHostHome,
+} from '../src/client/actions.js'
 import { PANEL_ID } from '../src/client/panels.js'
 
 const t: Translate = (key) => key
@@ -39,6 +44,17 @@ describe('management entry', () => {
     const selectPanel = vi.fn()
     openManagementPanel(context({ layout: { selectPanel } }), t)
     expect(selectPanel).toHaveBeenCalledWith(PANEL_ID)
+  })
+})
+
+describe('host facts readiness', () => {
+  it('waits for the remote ready frame to expose home', async () => {
+    const host: { home: string | undefined } = { home: undefined }
+    const ctx = context({ remote: { $host: host } })
+    setTimeout(() => {
+      host.home = '/home/late'
+    }, 80)
+    await expect(waitForHostHome(ctx, 1_000)).resolves.toBe('/home/late')
   })
 })
 

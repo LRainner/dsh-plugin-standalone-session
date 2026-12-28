@@ -21,6 +21,33 @@ export function hostHome(ctx: ClientContext): string | undefined {
   }
 }
 
+/** Wait budget for the remote ready frame that carries the Host home. */
+const HOST_HOME_TIMEOUT_MS = 5_000
+const HOST_HOME_POLL_MS = 50
+
+/**
+ * DSH 0.4 exposes `remote.$host.home` only after the first ready frame. Wait
+ * briefly so an explicit New action during startup does not fail with a
+ * misleading "host home unavailable" error.
+ * @param ctx - client root context.
+ * @param timeoutMs - maximum wait before reporting the host as unavailable.
+ * @returns the host home, or undefined on timeout.
+ */
+export async function waitForHostHome(
+  ctx: ClientContext,
+  timeoutMs: number = HOST_HOME_TIMEOUT_MS,
+): Promise<string | undefined> {
+  const immediate = hostHome(ctx)
+  if (immediate !== undefined && immediate.trim() !== '') return immediate
+  const deadline = Date.now() + timeoutMs
+  while (Date.now() < deadline) {
+    await new Promise<void>((resolve) => setTimeout(resolve, HOST_HOME_POLL_MS))
+    const home = hostHome(ctx)
+    if (home !== undefined && home.trim() !== '') return home
+  }
+  return hostHome(ctx)
+}
+
 /**
  * Create a standalone session without navigating. The launcher owns navigation
  * so it can decline to steal focus after the user has already moved on.
@@ -33,7 +60,7 @@ export async function createStandaloneSessionId(
   t: Translate,
 ): Promise<string> {
   return createStandaloneSession({
-    home: hostHome(ctx),
+    home: await waitForHostHome(ctx),
     noHomeMessage: t('error.noHome'),
     create: (options) => ctx.sessions.create(options),
   })
