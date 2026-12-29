@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.2](https://github.com/LRainner/dsh-plugin-standalone-session/compare/v0.4.1...v0.4.2) (2026-12-29)
+
+
+### Bug Fixes
+
+* match native switch style and relabel New Session ([79f472a](https://github.com/LRainner/dsh-plugin-standalone-session/commit/79f472a7917ba002817d516b30fe5694d81256e3))
+
 ## [0.4.1](https://github.com/LRainner/dsh-plugin-standalone-session/compare/v0.4.0...v0.4.1) (2026-12-29)
 
 
