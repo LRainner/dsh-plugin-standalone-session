@@ -1326,7 +1326,6 @@ export const CSS = `
   gap: 16px;
   padding: 16px 0;
   border-bottom: 0.5px solid var(--dsw-alias-border-l2);
-  cursor: pointer;
 }
 .ss-configText {
   display: flex;
@@ -1346,16 +1345,48 @@ export const CSS = `
   line-height: 18px;
 }
 .ss-configSwitch {
-  flex: none;
-  width: 18px;
-  height: 18px;
-  margin: 2px 0 0;
-  accent-color: var(--dsw-alias-brand-primary, var(--dsw-alias-state-business-primary));
+  box-sizing: border-box;
+  position: relative;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 20px;
+  margin: 1px 0 0;
+  padding: 2px;
+  border: 0;
+  border-radius: 999px;
+  corner-shape: round;
+  background: var(--dsw-alias-border-l3);
   cursor: pointer;
+}
+.ss-configSwitch[aria-checked='true'] {
+  background: var(--dsw-alias-brand-primary, var(--dsw-alias-state-business-primary));
 }
 .ss-configSwitch:disabled {
   cursor: default;
   opacity: 0.5;
+}
+.ss-configSwitch:focus-visible {
+  outline: var(--dsw-focus-ring-width, 2px) solid
+    var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
+  outline-offset: 2px;
+}
+.ss-configThumb {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  corner-shape: round;
+  background: var(--dsw-alias-label-primary-foreground);
+  transition: transform 120ms ease;
+}
+.ss-configSwitch[aria-checked='false'] .ss-configThumb {
+  background: var(--dsw-alias-switch-thumb);
+}
+.ss-configSwitch[aria-checked='true'] .ss-configThumb {
+  transform: translateX(16px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ss-configThumb { transition: none; }
 }
 .ss-configStatus {
   margin: 12px 0 0;

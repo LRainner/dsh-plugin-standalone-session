@@ -1,5 +1,5 @@
 /** Configuration pages for the standalone-session bundle and its row. */
-import { useState, useSyncExternalStore, type ReactElement } from 'react'
+import { useId, useState, useSyncExternalStore, type ReactElement } from 'react'
 import type { Translate } from './dsh.js'
 
 /** The fields of a DSH settings snapshot used here. */
@@ -48,6 +48,7 @@ function SettingsBody({
 }): ReactElement {
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const hintId = useId()
   const enabled = snapshot.value?.replaceNewSession === true
   const ready = snapshot.status === 'ready'
   const writable = ready && snapshot.writable
@@ -83,23 +84,28 @@ function SettingsBody({
 
   return (
     <div className="ss-configPage">
-      <label className="ss-configRow">
+      <div className="ss-configRow">
         <span className="ss-configText">
           <span className="ss-configLabel">{t('config.replaceNewSession')}</span>
-          <span className="ss-configHint">{t('config.replaceNewSessionHint')}</span>
+          <span className="ss-configHint" id={hintId}>
+            {t('config.replaceNewSessionHint')}
+          </span>
         </span>
-        <input
-          type="checkbox"
+        <button
+          type="button"
           role="switch"
           className="ss-configSwitch"
-          checked={enabled}
-          disabled={!writable || pending}
           aria-checked={enabled}
-          onChange={(event) => {
-            void change(event.target.checked)
+          aria-label={t('config.replaceNewSession')}
+          aria-describedby={hintId}
+          disabled={!writable || pending}
+          onClick={() => {
+            void change(!enabled)
           }}
-        />
-      </label>
+        >
+          <span className="ss-configThumb" aria-hidden="true" />
+        </button>
+      </div>
       {snapshot.writable ? null : (
         <p className="ss-configStatus">{t('config.readOnly')}</p>
       )}

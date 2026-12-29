@@ -90,6 +90,7 @@ export type StandaloneKey =
   | 'panel.archivedHint'
   | 'panel.loading'
   | 'entry.label'
+  | 'entry.newLabel'
   | 'launcher.creating'
   | 'launcher.failedTitle'
   | 'launcher.retry'
@@ -215,6 +216,7 @@ export const zh: StandaloneDict = {
   'panel.archivedHint': '归档的会话可在 DSH 归档视图中恢复。',
   'panel.loading': '正在加载会话…',
   'entry.label': '新建独立会话',
+  'entry.newLabel': '新独立会话',
   'launcher.creating': '正在创建独立会话…',
   'launcher.failedTitle': '无法创建独立会话',
   'launcher.retry': '重试',
@@ -340,6 +342,7 @@ export const en: StandaloneDict = {
   'panel.archivedHint': 'Archived sessions can be restored from DSH’s archive view.',
   'panel.loading': 'Loading sessions…',
   'entry.label': 'New Standalone Session',
+  'entry.newLabel': 'New Standalone Session',
   'launcher.creating': 'Creating a standalone session…',
   'launcher.failedTitle': 'Could not create a standalone session',
   'launcher.retry': 'Retry',

@@ -72,6 +72,7 @@ dsh plugin --profile web add /absolute/path/to/dsh-plugin-standalone-session-0.1
 开启后：
 
 - 侧边栏左上角“新会话”、对应的 `Alt+Meta/Ctrl+N` 快捷键、桌面标题栏新会话按钮，都改用独立会话创建逻辑
+- 侧边栏官方新会话按钮的文字和辅助标签变为“新独立会话”；关闭配置后恢复为“新会话”
 - 仍然复用上一次创建的空白独立会话，并遵循共享创建协调器
 - 工作区行右侧的 `+` 仍使用原生工作区会话创建
 - 关闭配置后恢复原生行为，插件卸载时自动还原 `startSession`
@@ -122,7 +123,7 @@ dsh plugin --profile web add /absolute/path/to/dsh-plugin-standalone-session-0.1
 
 ```bash
 npm ci
-npm run check       # typecheck + build + 81 个单元测试
+npm run check       # typecheck + build + 83 个单元测试
 npm test
 ```
 

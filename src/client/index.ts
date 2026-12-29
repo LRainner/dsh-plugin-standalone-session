@@ -30,6 +30,7 @@ import {
   createStandaloneSettingsPage,
   type ConfigFormLike,
 } from './config-page.js'
+import { createNewSessionLabel } from './new-session-label.js'
 import {
   bindNewSessionOverride,
   type NewSessionConfig,
@@ -85,6 +86,20 @@ export function apply(ctx: ClientContext, config?: NewSessionConfig): void {
   ctx.effect(
     () => ctx.locale.register(NS, { zh, en }),
     'standalone-session: dictionaries',
+  )
+
+  // The official sidebar New Session label is rendered through this HOC
+  // slot. Relabel it live when the opt-in replacement is enabled.
+  const sidebarT = ctx.locale.bind('sidebar') as unknown as typeof boundT
+  ctx.slots.inject('sidebar.session.action', () =>
+    ctx.slots.register(
+      {
+        name: 'sidebar.session.action',
+        id: 'standalone-session-replaced-label',
+        locale: NS,
+      },
+      createNewSessionLabel(boundT, sidebarT, config?.replaceNewSession),
+    ),
   )
 
   // DSH renders bundle configuration through plugins.bundle.config; the host
