@@ -14,6 +14,7 @@
  * workspace and the user's workspace list stays untouched.
  */
 import { mkdir } from 'node:fs/promises'
+import Schema from '@deepseek-ai/schemastery'
 import { homedir } from 'node:os'
 import { join, resolve } from 'node:path'
 import {
@@ -30,6 +31,19 @@ import {
 
 /** Cordis function-plugin name. */
 export const name = 'standalone-session'
+
+/**
+ * Host schema. The field is volatile so DSH projects it to the browser; the
+ * browser side can therefore add/remove the native New Session override live.
+ */
+export const Config = Schema.object({
+  replaceNewSession: Schema.boolean()
+    .default(false)
+    .volatile()
+    .description(
+      'Make the native New Session action (and its shortcut) create a standalone session. Workspace-specific creation stays native.',
+    ),
+})
 
 /** The tidy shape of the events this plugin listens to. */
 interface SessionAddedSummary {

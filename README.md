@@ -18,7 +18,7 @@ DeepSeek Harness 的独立会话：**不隶属于任何工作区**，但完整�
 - 原生输入区可用：模型选择、附件、`/` 指令、发送。
 - 重启 DSH 后仍保持独立状态；创建时自动建立会话工作目录，并修复启动时缺失的目录。
 - 会话目录包含隐藏标记文件，避免运行中的空目录被清理逻辑误删。
-- 不替换原生新建会话、工作区浏览器、会话菜单或聊天 UI。
+- 默认不替换原生新建会话；可开启 `replaceNewSession`，让官方的无工作区新会话入口创建独立会话。工作区浏览器、会话菜单或聊天 UI 不被替换。
 
 ## 安装
 
@@ -58,6 +58,24 @@ dsh plugin --profile web add /absolute/path/to/dsh-plugin-standalone-session-0.1
 
 管理面板点击整行打开会话；行尾 `⋯` 提供重命名和归档。工具栏中的 `批量管理` 进入选择模式，可对当前搜索结果全选/半选后批量归档；部分失败会保留失败项。归档最后一条后会停留在空状态，不会跳回新会话页。
 
+## 可选：让官方“新会话”使用独立会话
+
+配置项默认关闭：
+
+```yaml
+# 可在插件设置中修改，或写入 profile 的 cordis.patch.yml
+- id: standalone-session
+  config:
+    replaceNewSession: true
+```
+
+开启后：
+
+- 侧边栏左上角“新会话”、对应的 `Alt+Meta/Ctrl+N` 快捷键、桌面标题栏新会话按钮，都改用独立会话创建逻辑
+- 仍然复用上一次创建的空白独立会话，并遵循共享创建协调器
+- 工作区行右侧的 `+` 仍使用原生工作区会话创建
+- 关闭配置后恢复原生行为，插件卸载时自动还原 `startSession`
+
 ## 与普通会话的区别
 
 | | 普通工作区会话 | 独立会话 |
@@ -74,7 +92,7 @@ dsh plugin --profile web add /absolute/path/to/dsh-plugin-standalone-session-0.1
 
 - 会话自身 `cwd` 带有独立标记；宿主 `registry.json` 记录生命周期。
 - 客户端只包装 `conversation.composer.bar`：当 cwd 是独立标记且原生输入区为 disabled 时解锁。
-- 不替换原生聊天、工作区选择器、会话菜单或新建按钮。
+- 默认不替换原生聊天、工作区选择器、会话菜单或新建按钮；仅显式开启 `replaceNewSession` 后接管无工作区的官方新会话入口。
 
 数据目录：
 
@@ -104,7 +122,7 @@ dsh plugin --profile web add /absolute/path/to/dsh-plugin-standalone-session-0.1
 
 ```bash
 npm ci
-npm run check       # typecheck + build + 76 个单元测试
+npm run check       # typecheck + build + 81 个单元测试
 npm test
 ```
 

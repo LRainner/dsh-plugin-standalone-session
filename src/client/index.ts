@@ -25,6 +25,10 @@ import { NS, en, zh } from './locales.js'
 import { showNotice } from './notice.js'
 import { NEW_PANEL_ID, PANEL_ID } from './panels.js'
 import { insertStyles } from './styles.js'
+import {
+  bindNewSessionOverride,
+  type NewSessionConfig,
+} from './new-session-override.js'
 
 export { NEW_PANEL_ID, PANEL_ID } from './panels.js'
 
@@ -44,8 +48,34 @@ export const inject = [
  * Register the browser half.
  * @param ctx - Cordis client root context.
  */
-export function apply(ctx: ClientContext): void {
+export function apply(ctx: ClientContext, config?: NewSessionConfig): void {
   const boundT = ctx.locale.bind(NS)
+
+  // Optional, default-off: route DSH's native New Session entry points to the
+  // shared standalone coordinator. Workspace-specific creation stays native.
+  ctx.effect(
+    () => {
+      try {
+        return bindNewSessionOverride(config, {
+          uiWorkspace: ctx.uiWorkspace,
+          start: () => startStandalone(ctx, boundT),
+          onError: (error: unknown) => {
+            showNotice(
+              'error',
+              boundT('toast.createFailed', { message: messageOf(error) }),
+            )
+          },
+        })
+      } catch (error) {
+        console.warn(
+          '[standalone-session] could not install the New Session override; keeping native behaviour',
+          error,
+        )
+        return () => undefined
+      }
+    },
+    'standalone-session: replace native New Session',
+  )
 
   ctx.effect(
     () => ctx.locale.register(NS, { zh, en }),
