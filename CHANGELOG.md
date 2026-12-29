@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/LRainner/dsh-plugin-standalone-session/compare/v0.4.0...v0.4.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* expose new-session option in plugin settings ([2d0970b](https://github.com/LRainner/dsh-plugin-standalone-session/commit/2d0970b3d4e5935a71d80f62f08e8d844684eb3f))
+
 ## [0.4.0](https://github.com/LRainner/dsh-plugin-standalone-session/compare/v0.3.2...v0.4.0) (2026-12-29)
 
 
