@@ -26,6 +26,11 @@ import { showNotice } from './notice.js'
 import { NEW_PANEL_ID, PANEL_ID } from './panels.js'
 import { insertStyles } from './styles.js'
 import {
+  createStandaloneBundleSettingsPage,
+  createStandaloneSettingsPage,
+  type ConfigFormLike,
+} from './config-page.js'
+import {
   bindNewSessionOverride,
   type NewSessionConfig,
 } from './new-session-override.js'
@@ -80,6 +85,41 @@ export function apply(ctx: ClientContext, config?: NewSessionConfig): void {
   ctx.effect(
     () => ctx.locale.register(NS, { zh, en }),
     'standalone-session: dictionaries',
+  )
+
+  // DSH renders bundle configuration through plugins.bundle.config; the host
+  // Config schema alone does not create a visible field.
+  const configForms = (
+    ctx as unknown as {
+      get?: (name: string) => unknown
+    }
+  ).get?.('configForms') as
+    | { get(entryId: string): ConfigFormLike }
+    | undefined
+  if (configForms !== undefined) {
+    const configForm = configForms.get('standalone-session')
+    ctx.slots.inject('plugins.bundle.config', () =>
+      ctx.slots.register(
+        {
+          name: 'plugins.bundle.config',
+          key: 'dsh-plugin-standalone-session',
+          locale: NS,
+        },
+        createStandaloneBundleSettingsPage(boundT, configForm),
+      ),
+    )
+  }
+
+  // Also expose the same setting when the Plugins page opens the row itself.
+  ctx.slots.inject('plugins.row.config', () =>
+    ctx.slots.register(
+      {
+        name: 'plugins.row.config',
+        key: 'dsh-plugin-standalone-session#standalone-session',
+        locale: NS,
+      },
+      createStandaloneSettingsPage(boundT),
+    ),
   )
 
   ctx.effect(() => insertStyles(), 'standalone-session: styles')

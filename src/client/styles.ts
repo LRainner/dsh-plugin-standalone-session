@@ -1311,6 +1311,64 @@ export const CSS = `
     margin: -13px;
   }
 }
+
+/* Plugin detail > Settings row. */
+.ss-configPage {
+  max-width: 720px;
+  color: var(--dsw-alias-label-primary);
+  font-size: 13px;
+  line-height: 20px;
+}
+.ss-configRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 0.5px solid var(--dsw-alias-border-l2);
+  cursor: pointer;
+}
+.ss-configText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.ss-configLabel {
+  color: var(--dsw-alias-label-primary);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 500;
+}
+.ss-configHint {
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}
+.ss-configSwitch {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--dsw-alias-brand-primary, var(--dsw-alias-state-business-primary));
+  cursor: pointer;
+}
+.ss-configSwitch:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+.ss-configStatus {
+  margin: 12px 0 0;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}
+.ss-configError {
+  margin: 12px 0 0;
+  color: var(--dsw-alias-state-error-primary);
+  font-size: 12px;
+  line-height: 18px;
+}
 `
 
 /**

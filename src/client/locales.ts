@@ -39,6 +39,13 @@ export type StandaloneKey =
   | 'panel.groupYesterday'
   | 'panel.groupEarlier'
   | 'panel.groupUnknown'
+  | 'config.summary'
+  | 'config.replaceNewSession'
+  | 'config.replaceNewSessionHint'
+  | 'config.loading'
+  | 'config.unavailable'
+  | 'config.readOnly'
+  | 'config.saveFailed'
   | 'panel.moreFor'
   | 'panel.creating'
   | 'panel.empty'
@@ -187,6 +194,13 @@ export const zh: StandaloneDict = {
   'panel.groupYesterday': '昨天',
   'panel.groupEarlier': '更早',
   'panel.groupUnknown': '时间未知',
+  'config.summary': '让原生“新会话”创建独立会话（默认关闭）',
+  'config.replaceNewSession': '官方“新会话”使用独立会话',
+  'config.replaceNewSessionHint': '开启后，侧边栏“新会话”、其快捷键和桌面标题栏按钮会创建或复用独立会话。工作区行内的新建会话保持原生。',
+  'config.loading': '正在读取配置…',
+  'config.unavailable': '当前插件未加载，无法配置。',
+  'config.readOnly': '当前部署不允许修改这项配置。',
+  'config.saveFailed': '保存失败，配置未改变。',
   'panel.moreFor': '“{title}”的更多操作',
   'panel.creating': '正在创建…',
   'panel.renameTitle': '重命名独立会话',
@@ -305,6 +319,13 @@ export const en: StandaloneDict = {
   'panel.groupYesterday': 'Yesterday',
   'panel.groupEarlier': 'Earlier',
   'panel.groupUnknown': 'Unknown time',
+  'config.summary': 'Make native New Session create a standalone session (off by default)',
+  'config.replaceNewSession': 'Use standalone sessions for the native New Session action',
+  'config.replaceNewSessionHint': 'When enabled, the sidebar New Session button, its shortcut, and the desktop title-bar button create or reuse a standalone session. Workspace-specific new sessions stay native.',
+  'config.loading': 'Loading configuration…',
+  'config.unavailable': 'This plugin is not loaded, so it cannot be configured.',
+  'config.readOnly': 'This deployment does not allow this setting to be changed.',
+  'config.saveFailed': 'Could not save the setting; the configuration is unchanged.',
   'panel.moreFor': 'More actions for “{title}”',
   'panel.creating': 'Creating…',
   'panel.renameTitle': 'Rename standalone session',
